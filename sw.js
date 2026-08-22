@@ -3,7 +3,7 @@
 // pemakaian pertama. Data kanji TIDAK di-cache di sini —
 // itu urusan localStorage (lihat js/db.js).
 // ============================================================
-const CACHE_NAME = "kanji-shell-v1";
+const CACHE_NAME = "kanji-shell-v2";
 const SHELL_FILES = [
   "./",
   "./index.html",

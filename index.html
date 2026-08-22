@@ -8,6 +8,8 @@
 <meta name="description" content="Flashcard hafalan kanji bahasa Jepang, per grup 30 kanji." />
 
 <link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -71,6 +73,11 @@
       <span id="bucket-count" class="bucket-count">0</span>
     </button>
 
+    <button id="btn-quiz" class="btn btn-outline bucket-btn quiz-btn">
+      <span>択 Quiz Maintenance (Hafal/Mahir)</span>
+      <span id="quiz-count" class="bucket-count quiz-count-badge">0</span>
+    </button>
+
     <h2 class="section-title">Daftar Grup</h2>
     <ul id="grup-list" class="bab-list"></ul>
 
@@ -102,6 +109,8 @@
         <p id="card-arti" class="card-arti hidden"></p>
       </div>
     </div>
+
+    <div id="quiz-options" class="quiz-options hidden"></div>
 
     <div id="reveal-zone" class="reveal-zone">
       <button id="btn-reveal" class="btn btn-primary btn-wide">Buka Jawaban</button>

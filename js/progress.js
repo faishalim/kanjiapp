@@ -51,6 +51,46 @@ export function unmemorizedRows(rows, grup = null) {
   return scoped.filter((r) => UNMEMORIZED_LEVELS.includes(r.Level));
 }
 
+/** Kanji dengan level Hafal/Mahir — buat mode Quiz Maintenance. */
+export function masteredRows(rows, grup = null) {
+  const scoped = grup ? rowsForGrup(rows, grup) : rows;
+  return scoped.filter((r) => MEMORIZED_LEVELS.includes(r.Level));
+}
+
+/**
+ * Buat 4 opsi pilihan ganda untuk quiz: 1 jawaban benar (Arti dari `item`)
+ * + 3 distractor. Distractor diprioritaskan dari grup yang sama (biar makin
+ * masuk akal / menantang); kalau kurang, dilengkapi random dari seluruh data.
+ * Return array of {text, correct} yang sudah di-shuffle urutannya.
+ */
+export function buildQuizOptions(item, allRows) {
+  const correctArti = item.Arti;
+
+  const sameGrupPool = allRows.filter(
+    (r) => r.Grup === item.Grup && r.ID !== item.ID && r.Arti !== correctArti
+  );
+  const otherPool = allRows.filter(
+    (r) => r.Grup !== item.Grup && r.ID !== item.ID && r.Arti !== correctArti
+  );
+
+  const distractorArti = new Set();
+  for (const r of shuffle(sameGrupPool)) {
+    if (distractorArti.size >= 3) break;
+    distractorArti.add(r.Arti);
+  }
+  for (const r of shuffle(otherPool)) {
+    if (distractorArti.size >= 3) break;
+    distractorArti.add(r.Arti);
+  }
+
+  const options = [
+    { text: correctArti, correct: true },
+    ...Array.from(distractorArti).map((text) => ({ text, correct: false })),
+  ];
+
+  return shuffle(options);
+}
+
 /** Grup pertama (urut 1->N) yang belum 100% — buat CTA "Lanjut Review". */
 export function nextIncompleteGrup(rows) {
   const grups = sortedGrupList(rows);
