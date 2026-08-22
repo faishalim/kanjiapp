@@ -192,6 +192,13 @@ button { font-family: inherit; }
 
 .btn-wide { width: 100%; }
 
+.btn-disabled,
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* ============================================================
    DASHBOARD — OVERALL CARD
    ============================================================ */
@@ -478,6 +485,13 @@ button { font-family: inherit; }
 /* ============================================================
    QUIZ MODE — pilihan ganda
    ============================================================ */
+.quiz-prompt {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+
 .quiz-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -562,6 +576,32 @@ button { font-family: inherit; }
   animation: stamp-press 0.28s ease;
 }
 
+/* Rekomendasi stamp otomatis setelah jawab quiz — cincin pulsing di
+   sekeliling tombol yang disaranin (salah -> Belajar, benar -> level saat ini).
+   Ini cuma ajakan visual, user tetap yang nge-tap sendiri. */
+.stamp-btn.suggested {
+  box-shadow: 0 0 0 3px var(--stamp-color, var(--ink));
+  animation: suggested-pulse 1.1s ease-in-out infinite;
+}
+
+.stamp-btn.suggested::after {
+  content: "disarankan";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  color: var(--stamp-color, var(--ink));
+  white-space: nowrap;
+}
+
+.stamp-btn { position: relative; }
+
+@keyframes suggested-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--stamp-color, var(--ink)); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--stamp-color, var(--ink)) 35%, transparent); }
+}
+
 @keyframes stamp-press {
   0% { transform: scale(1.35) rotate(-6deg); opacity: 0.5; }
   60% { transform: scale(0.95) rotate(1deg); opacity: 1; }
@@ -621,6 +661,25 @@ button { font-family: inherit; }
   font-size: 18px;
 }
 .summary-chip-label { font-size: 11px; color: var(--ink-soft); }
+
+.quiz-score-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0 22px;
+  padding: 14px 10px;
+  border: 1.5px solid var(--hanko);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--hanko) 8%, transparent);
+}
+.quiz-score-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--hanko);
+}
+.quiz-score-label { font-size: 12px; color: var(--ink-soft); }
 
 /* ============================================================
    MOTION PREFERENCE
